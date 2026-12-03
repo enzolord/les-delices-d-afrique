@@ -21,7 +21,7 @@ export function StructuredData() {
     '@id': siteUrl,
     url: siteUrl,
     telephone: restaurant.phoneDisplay,
-    servesCuisine: ['Camerounaise', 'Africaine'],
+    servesCuisine: ['Sénégalaise', 'Africaine'],
     priceRange: '500 FCFA – 3000 FCFA',
     address: {
       '@type': 'PostalAddress',

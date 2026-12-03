@@ -25,7 +25,7 @@ export const galleryTags: { id: GalleryTag | 'tous'; label: string }[] = [
 export const galleryItems: GalleryItem[] = [
   { id: 'g1', tag: 'plats', label: 'Riz sénégalais au poisson' },
   { id: 'g2', tag: 'plats', label: 'Plantain & poulet rôti' },
-  { id: 'g3', tag: 'salle', label: "Salle du restaurant, Akwa" },
+  { id: 'g3', tag: 'salle', label: "Salle du restaurant, Bonadibong" },
  // { id: 'g4', tag: 'ambiance', label: 'Ambiance en soirée' },
   { id: 'g5', tag: 'plats', label: 'Ndolé aux crevettes' },
   { id: 'g6', tag: 'salle', label: 'Table dressée' },

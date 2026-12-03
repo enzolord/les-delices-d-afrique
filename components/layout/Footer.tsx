@@ -27,7 +27,7 @@ export function Footer() {
             <Text style={styles.tagline}>{restaurant.tagline}</Text>
             <PatternDivider tone="gold" />
             <Text style={styles.small}>
-              Cuisine camerounaise haut standing à prix abordable, au cœur d'{restaurant.district}, {restaurant.city}.
+              Cuisine sénégalaise haut standing à prix abordable, à {restaurant.district} ({restaurant.landmark}), {restaurant.city}.
             </Text>
           </View>
 

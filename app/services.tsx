@@ -26,7 +26,7 @@ export default function ServicesScreen() {
           </Text>
           <PatternDivider />
           <Text style={styles.bannerSubtitle}>
-            Livraison à Douala, repas sur place à Akwa, et service traiteur pour mariages,
+            Livraison à Douala, repas sur place à Bonadibong, et service traiteur pour mariages,
             anniversaires et baptêmes.
           </Text>
         </Container>

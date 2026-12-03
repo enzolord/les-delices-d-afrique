@@ -20,13 +20,16 @@ export function buildMapsLink(query: string = restaurant.mapsQuery) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
-export function buildMapsDirectionsLink(query: string = restaurant.mapsQuery) {
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(query)}`;
+/** Itinéraire vers les coordonnées GPS exactes (plus fiable qu'une recherche texte). */
+export function buildMapsDirectionsLink() {
+  const { latitude, longitude } = restaurant.geo;
+  return `https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`;
 }
 
 /** URL d'iframe pour l'intégration web de Google Maps (Contact page) */
-export function buildMapsEmbedSrc(query: string = restaurant.mapsQuery) {
-  return `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
+export function buildMapsEmbedSrc() {
+  const { latitude, longitude } = restaurant.geo;
+  return `https://www.google.com/maps?q=${latitude},${longitude}&z=17&output=embed`;
 }
 
 export async function openCall(phone?: string) {
@@ -42,8 +45,8 @@ export async function openWhatsApp(message?: string, phone?: string) {
   Linking.openURL(url).catch(() => {});
 }
 
-export async function openDirections(query?: string) {
-  const url = buildMapsDirectionsLink(query);
+export async function openDirections() {
+  const url = buildMapsDirectionsLink();
   Linking.openURL(url).catch(() => {});
 }
 
