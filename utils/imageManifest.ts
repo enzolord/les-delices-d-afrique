@@ -284,5 +284,10 @@ export const imageManifest: Record<string, readonly [number, number, string]> = 
     1000,
     750,
     "fa444115"
+  ],
+  "/images/services/sur-place.webp": [
+    1000,
+    750,
+    "d08399e5"
   ]
 };
