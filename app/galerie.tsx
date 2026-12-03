@@ -24,7 +24,7 @@ export default function GalerieScreen() {
       </View>
 
       <Section tone="white">
-        <GalleryGrid items={galleryItems} showFilters />
+        <GalleryGrid items={galleryItems} showFilters priorityFirstRow />
       </Section>
     </PageShell>
   );

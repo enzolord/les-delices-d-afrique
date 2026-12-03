@@ -8,9 +8,11 @@ import { MenuItemCard } from './MenuItemCard';
 interface MenuSectionProps {
   category: MenuCategory;
   items: MenuItem[];
+  /** Première section de la page : ses premières photos sont chargées en priorité. */
+  priority?: boolean;
 }
 
-export function MenuSection({ category, items }: MenuSectionProps) {
+export function MenuSection({ category, items, priority }: MenuSectionProps) {
   const { isTablet, isDesktop } = useResponsive();
   const columns = isDesktop ? 3 : isTablet ? 2 : 1;
 
@@ -21,9 +23,9 @@ export function MenuSection({ category, items }: MenuSectionProps) {
       <Text style={styles.title}>{category.label}</Text>
       <Text style={styles.description}>{category.description}</Text>
       <View style={styles.grid}>
-        {items.map((item) => (
+        {items.map((item, index) => (
           <View key={item.id} style={{ width: `${100 / columns}%`, padding: 6 }}>
-            <MenuItemCard item={item} compact />
+            <MenuItemCard item={item} compact priority={priority && index < columns} />
           </View>
         ))}
       </View>

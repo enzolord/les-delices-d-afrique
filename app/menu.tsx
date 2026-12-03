@@ -37,8 +37,8 @@ export default function MenuScreen() {
       <CategoryTabs active={active} onChange={setActive} />
 
       <Section tone="cream">
-        {visibleCategories.map((cat) => (
-          <MenuSection key={cat.id} category={cat} items={getItemsByCategory(cat.id)} />
+        {visibleCategories.map((cat, i) => (
+          <MenuSection key={cat.id} category={cat} items={getItemsByCategory(cat.id)} priority={i === 0} />
         ))}
       </Section>
     </PageShell>

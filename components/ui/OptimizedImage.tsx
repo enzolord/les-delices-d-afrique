@@ -10,6 +10,14 @@ interface OptimizedImageProps {
   onError?: () => void;
 }
 
+export const MOBILE_MEDIA = '(max-width: 640px)';
+
+/** Chemin de la variante mobile (.mobile.webp) si elle existe, sinon undefined. */
+export function mobileVariant(uri: string): string | undefined {
+  const m = uri.replace(/\.webp$/i, '.mobile.webp');
+  return m !== uri && imageManifest[m] ? m : undefined;
+}
+
 /** true si la photo existe réellement dans public/images (manifeste généré au build). */
 export function imageExists(uri?: string): uri is string {
   return Boolean(uri && imageManifest[uri]);
@@ -31,7 +39,8 @@ export function imageExists(uri?: string): uri is string {
 export function OptimizedImage({ uri, alt, priority, onError }: OptimizedImageProps) {
   if (Platform.OS === 'web') {
     const size = imageManifest[uri];
-    return React.createElement('img', {
+    const mobileUri = mobileVariant(uri);
+    const img = React.createElement('img', {
       src: uri,
       alt: alt ?? '',
       width: size?.[0],
@@ -42,6 +51,16 @@ export function OptimizedImage({ uri, alt, priority, onError }: OptimizedImagePr
       onError,
       style: webStyle,
     });
+    // Variante légère pour les téléphones (voir scripts/optimize-images.mjs)
+    if (mobileUri) {
+      return React.createElement(
+        'picture',
+        null,
+        React.createElement('source', { media: MOBILE_MEDIA, srcSet: mobileUri, type: 'image/webp' }),
+        img,
+      );
+    }
+    return img;
   }
 
   return (

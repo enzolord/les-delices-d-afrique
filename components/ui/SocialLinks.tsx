@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Pressable, StyleSheet } from 'react-native';
-import Feather from '@expo/vector-icons/Feather';
+import Feather from '@/components/ui/Feather';
 import { Svg, Path } from '@/components/ui/svg';
 import { colors, radii } from '@/constants/theme';
 import { restaurant } from '@/data/restaurant';

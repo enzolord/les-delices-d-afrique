@@ -4,32 +4,32 @@
 
 export const imageManifest: Record<string, readonly [number, number]> = {
   "/images/gallery/g1.webp": [
-    947,
-    666
+    640,
+    450
   ],
   "/images/gallery/g2.webp": [
-    720,
-    1059
+    640,
+    941
   ],
   "/images/gallery/g3.webp": [
-    1000,
-    750
+    640,
+    480
   ],
   "/images/gallery/g5.webp": [
     494,
     342
   ],
   "/images/gallery/g6.webp": [
-    1000,
-    750
+    640,
+    480
   ],
   "/images/gallery/g8.webp": [
-    699,
-    1024
+    640,
+    938
   ],
   "/images/gallery/g9.webp": [
-    1000,
-    1333
+    640,
+    853
   ],
   "/images/menu/ff-shawarma.webp": [
     453,
@@ -190,6 +190,10 @@ export const imageManifest: Record<string, readonly [number, number]> = {
   "/images/menu/wk-ndole-crevettes.webp": [
     494,
     342
+  ],
+  "/images/restaurant/hero.mobile.webp": [
+    480,
+    640
   ],
   "/images/restaurant/hero.webp": [
     810,
