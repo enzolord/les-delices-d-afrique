@@ -51,8 +51,8 @@ export default function ServiceRequestScreen() {
   const seo = {
     path: `/services/${service.id}`,
     title: `${service.title} — Demande | Les Délices d'Afrique`,
-    description: `Faites votre demande pour "${service.title}" auprès du restaurant Les Délices d'Afrique à Akwa, Douala. Réponse rapide par WhatsApp.`,
-    keywords: [service.title, 'Douala', 'Akwa', 'traiteur', 'restaurant'],
+    description: `Faites votre demande pour "${service.title}" auprès du restaurant Les Délices d'Afrique à Bonadibong (en face du Mirador), Douala. Réponse rapide par WhatsApp.`,
+    keywords: [service.title, 'Douala', 'Bonadibong', 'traiteur', 'restaurant'],
   };
 
   return (

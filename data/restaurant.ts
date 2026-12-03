@@ -10,13 +10,14 @@ export const restaurant = {
     'Découvrez une cuisine de qualité dans un cadre confortable et chaleureux, au cœur de Douala.',
   positioning: 'Haut standing à prix abordable',
 
-  // adresse 
-  addressLine: 'Bonadibong en face le MIRADOR, Douala — Cameroun',
-  addressDetail: 'Adresse précise à confirmer par le Community Manager',
+  // adresse
+  addressLine: 'Bonadibong, en face du Mirador, Douala — Cameroun',
+  landmark: 'en face du Mirador',
   city: 'Douala',
   district: 'Bonadibong',
   country: 'Cameroun',
-  description: 'RESTAURANT SENEGALAIS',
+  description: 'RESTAURANT SÉNÉGALAIS',
+  cuisine: 'sénégalaise',
 
   //coordonnées GPS 
   geo: {
@@ -24,8 +25,7 @@ export const restaurant = {
     longitude:  9.6963773,
   },
 
-  // Requête utilisée pour Google Maps tant que l'adresse précise
-  // et/ou le lien Google Business Profile ne sont pas fournis.
+  // Requête utilisée pour Google Maps
   mapsQuery: "Les Délices d'Afrique, Bonadibong, Douala, Cameroun",
 
   // numéros officiels du restaurant
@@ -73,7 +73,7 @@ export const restaurant = {
     title: "L'histoire de la maison",
 
     paragraphs: [
-      "Les Délices d'Afrique est né d'une conviction simple : la grande cuisine camerounaise mérite un cadre à sa hauteur, sans jamais devenir inaccessible.",
+      "Les Délices d'Afrique est né d'une conviction simple : la grande cuisine sénégalaise mérite un cadre à sa hauteur, sans jamais devenir inaccessible.",
       "Ici, chaque plat est préparé avec des produits choisis avec soin, dans le respect des recettes qui font la richesse de la table africaine.",
       "Que ce soit pour un déjeuner en famille, un dîner entre amis ou un événement à célébrer, notre équipe vous reçoit avec la même attention chaleureuse.",
     ],

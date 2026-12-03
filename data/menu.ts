@@ -51,7 +51,7 @@ export const categories: MenuCategory[] = [
     id: 'weekend',
     label: 'Spéciaux du week-end',
     shortLabel: 'Week-end',
-    description: "Des grands classiques camerounais, disponibles le temps d'un week-end.",
+    description: "Nos grands classiques africains, disponibles le temps d'un week-end.",
   },
   {
     id: 'riz-senegalais',
@@ -75,7 +75,7 @@ export const categories: MenuCategory[] = [
     id: 'spaghetti',
     label: 'Spaghetti',
     shortLabel: 'Spaghetti',
-    description: 'Spaghetti sauté à la camerounaise, servi avec la protéine de votre choix.',
+    description: 'Spaghetti sauté à l\u2019africaine, servi avec la protéine de votre choix.',
   },
   {
     id: 'riz-blanc',

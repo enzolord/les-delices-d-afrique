@@ -91,7 +91,7 @@ export function ServiceRequestForm({ service }: ServiceRequestFormProps) {
           label="Adresse de livraison *"
           value={address}
           onChangeText={setAddress}
-          placeholder="Quartier, repère, rue... (ex : Akwa, non loin de la pharmacie X)"
+          placeholder="Quartier, repère, rue... (ex : Bonapriso, non loin de la pharmacie X)"
           multiline
         />
       )}

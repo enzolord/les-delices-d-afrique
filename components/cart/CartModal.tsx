@@ -120,7 +120,7 @@ export function CartModal() {
                     <TextInput
                       value={address}
                       onChangeText={setAddress}
-                      placeholder="Quartier, repère, rue... (ex : Akwa, non loin de la pharmacie X)"
+                      placeholder="Quartier, repère, rue... (ex : Bonapriso, non loin de la pharmacie X)"
                       placeholderTextColor={colors.textMuted}
                       style={styles.input}
                       multiline

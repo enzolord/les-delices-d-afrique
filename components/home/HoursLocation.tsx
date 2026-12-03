@@ -4,11 +4,11 @@ import Feather from '@expo/vector-icons/Feather';
 import { colors, fonts, radii, spacing } from '@/constants/theme';
 import { useResponsive } from '@/utils/useResponsive';
 import { restaurant } from '@/data/restaurant';
-import { buildMapsDirectionsLink, buildMapsEmbedSrc } from '@/utils/contact';
+import { buildMapsDirectionsLink } from '@/utils/contact';
+import { MapEmbed } from '@/components/contact/MapEmbed';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Button } from '@/components/ui/Button';
-import { PlaceholderImage } from '@/components/ui/PlaceholderImage';
 
 export function HoursLocation() {
   const { isDesktop } = useResponsive();
@@ -39,7 +39,6 @@ export function HoursLocation() {
             <Text style={styles.hoursTitle}>Adresse</Text>
           </View>
           <Text style={styles.address}>{restaurant.addressLine}</Text>
-          <Text style={styles.addressNote}>{restaurant.addressDetail}</Text>
 
           <View style={{ marginTop: spacing.md }}>
             <Button
@@ -54,17 +53,7 @@ export function HoursLocation() {
         </View>
 
         <View style={[styles.mapWrap, isDesktop && { flex: 1 }]}>
-          {Platform.OS === 'web' ? (
-            // @ts-ignore — élément web natif, ignoré côté iOS/Android
-            <iframe
-              src={buildMapsEmbedSrc()}
-              style={{ width: '100%', height: '100%', border: 0, borderRadius: 18 }}
-              loading="lazy"
-              title="Localisation Les Délices d'Afrique sur Google Maps"
-            />
-          ) : (
-            <PlaceholderImage label="Carte Google Maps" icon="map" ratio={1.2} />
-          )}
+          <MapEmbed height="100%" />
         </View>
       </View>
     </Section>
@@ -89,7 +78,6 @@ const styles = StyleSheet.create({
   hoursNote: { fontFamily: fonts.body, fontSize: 12.5, color: colors.textOnDarkMuted, marginTop: 4 },
   divider: { height: 1, backgroundColor: colors.borderDark, marginVertical: spacing.md },
   address: { fontFamily: fonts.bodyMedium, fontSize: 14.5, color: colors.textOnDark },
-  addressNote: { fontFamily: fonts.body, fontSize: 12.5, color: colors.textOnDarkMuted, marginTop: 2 },
   mapWrap: {
     minHeight: 260,
     borderRadius: radii.lg,

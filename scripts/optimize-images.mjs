@@ -31,6 +31,14 @@ const MAX_WIDTH = {
 };
 const DEFAULT_MAX_WIDTH = 1200;
 const QUALITY = 72;
+/**
+ * Qualité réduite pour les photos affichées sous un voile sombre (Hero) :
+ * la différence est invisible à l'écran, le fichier est ~2x plus léger.
+ * Appliquée uniquement si la photo dépasse 80 Ko (évite de recompresser
+ * la même image à chaque build).
+ */
+const QUALITY_OVERRIDE = { 'restaurant/hero.webp': 55 };
+const OVERRIDE_ABOVE_BYTES = 80 * 1024;
 /** Sous ce poids, une photo déjà à la bonne taille n'est pas recompressée. */
 const SKIP_BELOW_BYTES = 250 * 1024;
 
@@ -59,11 +67,14 @@ for (const file of walk(IMAGES_DIR).sort()) {
   const width = meta.autoOrient?.width ?? meta.width;
   const tooWide = width > maxWidth;
 
-  if (!isWebp || tooWide || input.length > SKIP_BELOW_BYTES) {
+  const qualityOverride = QUALITY_OVERRIDE[rel];
+  const needsOverride = qualityOverride && input.length > OVERRIDE_ABOVE_BYTES;
+
+  if (!isWebp || tooWide || input.length > SKIP_BELOW_BYTES || needsOverride) {
     const out = await sharp(input)
       .rotate() // respecte l'orientation EXIF des photos de téléphone
       .resize({ width: maxWidth, withoutEnlargement: true })
-      .webp({ quality: QUALITY, effort: 5 })
+      .webp({ quality: qualityOverride ?? QUALITY, effort: 6 })
       .toBuffer();
     if (!isWebp || out.length < input.length) {
       fs.writeFileSync(outFile, out);

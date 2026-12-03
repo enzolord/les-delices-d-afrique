@@ -2,7 +2,7 @@ import { restaurant } from './restaurant';
 
 /**
  * Métadonnées SEO par page — orientées recherche locale
- * (Douala, Akwa, livraison, traiteur) comme demandé au cahier
+ * (Douala, Bonadibong, livraison, traiteur) comme demandé au cahier
  * des charges §22 ("le référencement devra être orienté vers les
  * recherches locales").
  *
@@ -24,16 +24,17 @@ export interface RouteSeo {
 export const routesSeo: Record<string, RouteSeo> = {
   home: {
     path: '/',
-    title: "Les Délices d'Afrique — Restaurant à Akwa, Douala | Livraison & Traiteur",
+    title: "Les Délices d'Afrique — Restaurant sénégalais à Bonadibong, Douala | Livraison & Traiteur",
     description:
-      "Restaurant Les Délices d'Afrique à Akwa, Douala : cuisine camerounaise haut standing à prix abordable. Repas sur place, livraison à domicile et traiteur pour mariages, anniversaires, baptêmes. Ouvert 7j/7 de 8h à minuit.",
+      "Restaurant Les Délices d'Afrique à Bonadibong (en face du Mirador), Douala : cuisine sénégalaise haut standing à prix abordable. Repas sur place, livraison à domicile et traiteur pour mariages, anniversaires, baptêmes. Ouvert 7j/7 de 8h à minuit.",
     keywords: [
       'restaurant Douala',
       'restaurant Bonadibong',
-      'restaurant Akwa Douala',
+      'restaurant Mirador Bonadibong',
       'livraison repas Douala',
       'traiteur Douala',
-      'cuisine camerounaise Douala',
+      'restaurant sénégalais Douala',
+      'cuisine sénégalaise Douala',
       'riz sénégalais Douala',
       'restaurant haut standing Douala',
     ],
@@ -42,8 +43,8 @@ export const routesSeo: Record<string, RouteSeo> = {
     path: '/le-restaurant',
     title: "Le restaurant — Les Délices d'Afrique | Bonadibong, Douala",
     description:
-      "Découvrez l'histoire, le cadre et les valeurs du restaurant Les Délices d'Afrique à Akwa, Douala : une cuisine camerounaise soignée dans une ambiance chaleureuse et élégante.",
-    keywords: ['restaurant Akwa', 'restaurant camerounais Douala', 'cadre restaurant Douala'],
+      "Découvrez l'histoire, le cadre et les valeurs du restaurant Les Délices d'Afrique à Bonadibong, Douala : une cuisine sénégalaise soignée dans une ambiance chaleureuse et élégante.",
+    keywords: ['restaurant Bonadibong', 'restaurant sénégalais Douala', 'cadre restaurant Douala'],
   },
   menu: {
     path: '/menu',
@@ -63,38 +64,38 @@ export const routesSeo: Record<string, RouteSeo> = {
     path: '/services',
     title: "Nos services — Livraison, traiteur mariages & anniversaires | Les Délices d'Afrique",
     description:
-      "Livraison à domicile à Douala, repas sur place à Akwa et service traiteur pour mariages, anniversaires et baptêmes. Découvrez tous les services du restaurant Les Délices d'Afrique.",
+      "Livraison à domicile à Douala, repas sur place à Bonadibong et service traiteur pour mariages, anniversaires et baptêmes. Découvrez tous les services du restaurant Les Délices d'Afrique.",
     keywords: [
       'livraison repas Douala',
       'traiteur mariage Douala',
       'traiteur anniversaire Douala',
       'traiteur baptême Douala',
-      'restaurant livraison Akwa',
+      'restaurant livraison Bonadibong',
     ],
   },
   gallery: {
     path: '/galerie',
-    title: "Galerie photos — Les Délices d'Afrique | Restaurant Akwa, Douala",
+    title: "Galerie photos — Les Délices d'Afrique | Restaurant Bonadibong, Douala",
     description:
-      "Découvrez en images l'ambiance, la salle et les plats du restaurant Les Délices d'Afrique à Akwa, Douala, avant votre visite.",
-    keywords: ['photos restaurant Douala', 'ambiance restaurant Akwa'],
+      "Découvrez en images l'ambiance, la salle et les plats du restaurant Les Délices d'Afrique à Bonadibong, Douala, avant votre visite.",
+    keywords: ['photos restaurant Douala', 'ambiance restaurant Bonadibong'],
   },
   contact: {
     path: '/contact',
-    title: "Contact — Les Délices d'Afrique | Akwa, Douala, appel & WhatsApp",
+    title: "Contact — Les Délices d'Afrique | Bonadibong, Douala, appel & WhatsApp",
     description:
-      "Contactez le restaurant Les Délices d'Afrique à Akwa, Douala : téléphone, WhatsApp, itinéraire Google Maps et horaires d'ouverture 7j/7 de 8h à minuit.",
+      "Contactez le restaurant Les Délices d'Afrique à Bonadibong, Douala : téléphone, WhatsApp, itinéraire Google Maps et horaires d'ouverture 7j/7 de 8h à minuit.",
     keywords: [
       'contact restaurant Douala',
-      'téléphone restaurant Akwa',
+      'téléphone restaurant Bonadibong',
       'whatsapp restaurant Douala',
-      'itinéraire restaurant Akwa',
+      'itinéraire restaurant Bonadibong',
     ],
   },
   legal: {
     path: '/mentions-legales',
     title: `Mentions légales | ${restaurant.name}`,
-    description: `Mentions légales du site du restaurant ${restaurant.name} à Akwa, Douala.`,
+    description: `Mentions légales du site du restaurant ${restaurant.name} à Bonadibong, Douala.`,
     keywords: [],
   },
   privacy: {
