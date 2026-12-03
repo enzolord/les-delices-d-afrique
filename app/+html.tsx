@@ -18,13 +18,16 @@ export default function Root({ children }: { children: React.ReactNode }) {
         <meta name="author" content="KN WEB & TECHNOLOGY" />
 
         {/*
-          Performance (CdC §26) : les polices sont servies depuis le site
-          (public/fonts, .woff2 allégés ~15 Ko chacun) et déclarées ici, dans le
-          HTML statique. Le texte s'affiche immédiatement (font-display: swap)
-          au lieu d'attendre le chargement de tout le JavaScript.
-          On précharge les 2 polices visibles au-dessus de la ligne de flottaison.
+          Performance (CdC §26) : polices servies depuis le site et déclarées
+          dans le HTML statique (font-display: swap) → le texte s'affiche sans
+          attendre le JavaScript.
+          - Manrope : UN SEUL fichier « variable » (25 Ko) pour les 4 graisses
+            (au lieu de 4 fichiers / 55 Ko) ;
+          - Fraunces : seule la graisse 600 (titres) est préchargée.
+          Les deux préchargements suppriment la « chaîne de requêtes critiques »
+          signalée par PageSpeed (polices découvertes seulement via le CSS).
         */}
-        <link rel="preload" href="/fonts/Manrope_400Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/Manrope-variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/Fraunces_600SemiBold.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <style dangerouslySetInnerHTML={{ __html: fontFaces }} />
 
@@ -41,20 +44,31 @@ export default function Root({ children }: { children: React.ReactNode }) {
   );
 }
 
-const FONT_FILES = [
-  'Fraunces_500Medium_Italic',
-  'Fraunces_600SemiBold',
-  'Fraunces_700Bold',
-  'Manrope_400Regular',
-  'Manrope_500Medium',
-  'Manrope_600SemiBold',
-  'Manrope_700Bold',
-];
+/** Polices Fraunces statiques (une par graisse). */
+const FRAUNCES = ['Fraunces_500Medium_Italic', 'Fraunces_600SemiBold'];
 
-const fontFaces = FONT_FILES.map(
-  (name) =>
-    `@font-face{font-family:"${name}";src:url("/fonts/${name}.woff2") format("woff2");font-display:swap}`,
-).join('');
+/**
+ * Manrope variable : chaque nom de police utilisé dans le code pointe vers le
+ * MÊME fichier, avec une graisse fixe (le navigateur ne le télécharge qu'une fois).
+ */
+const MANROPE: Record<string, number> = {
+  Manrope_400Regular: 400,
+  Manrope_500Medium: 500,
+  Manrope_600SemiBold: 600,
+  Manrope_700Bold: 700,
+};
+
+const fontFaces =
+  FRAUNCES.map(
+    (name) =>
+      `@font-face{font-family:"${name}";src:url("/fonts/${name}.woff2") format("woff2");font-display:swap}`,
+  ).join('') +
+  Object.entries(MANROPE)
+    .map(
+      ([name, weight]) =>
+        `@font-face{font-family:"${name}";src:url("/fonts/Manrope-variable.woff2") format("woff2");font-weight:${weight};font-display:swap}`,
+    )
+    .join('');
 
 const responsiveBackground = `
   html, body, #root { background-color: #FBF6EC; }

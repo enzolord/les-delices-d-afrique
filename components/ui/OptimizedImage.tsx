@@ -10,6 +10,12 @@ interface OptimizedImageProps {
   onError?: () => void;
 }
 
+/** URL avec numéro de version (?v=empreinte) → cache navigateur d'un an sans risque. */
+export function versionedUri(uri: string): string {
+  const v = imageManifest[uri]?.[2];
+  return v ? `${uri}?v=${v}` : uri;
+}
+
 export const MOBILE_MEDIA = '(max-width: 640px)';
 
 /** Chemin de la variante mobile (.mobile.webp) si elle existe, sinon undefined. */
@@ -41,7 +47,7 @@ export function OptimizedImage({ uri, alt, priority, onError }: OptimizedImagePr
     const size = imageManifest[uri];
     const mobileUri = mobileVariant(uri);
     const img = React.createElement('img', {
-      src: uri,
+      src: versionedUri(uri),
       alt: alt ?? '',
       width: size?.[0],
       height: size?.[1],
@@ -56,7 +62,7 @@ export function OptimizedImage({ uri, alt, priority, onError }: OptimizedImagePr
       return React.createElement(
         'picture',
         null,
-        React.createElement('source', { media: MOBILE_MEDIA, srcSet: mobileUri, type: 'image/webp' }),
+        React.createElement('source', { media: MOBILE_MEDIA, srcSet: versionedUri(mobileUri), type: 'image/webp' }),
         img,
       );
     }
