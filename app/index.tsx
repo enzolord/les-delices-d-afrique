@@ -3,7 +3,7 @@ import { PageShell } from '@/components/layout/PageShell';
 import Head from 'expo-router/head';
 import { PageHead } from '@/components/seo/PageHead';
 import { restaurantImageUri } from '@/utils/images';
-import { MOBILE_MEDIA, mobileVariant } from '@/components/ui/OptimizedImage';
+import { MOBILE_MEDIA, mobileVariant, versionedUri } from '@/components/ui/OptimizedImage';
 
 const heroUri = restaurantImageUri('hero');
 import { routesSeo } from '@/data/seo';
@@ -23,12 +23,12 @@ export default function HomeScreen() {
       <Head>
         {/* Photo principale (LCP) : téléchargée en priorité, avant le JavaScript */}
         {mobileVariant(heroUri) && (
-          <link rel="preload" as="image" href={mobileVariant(heroUri)} media={MOBILE_MEDIA} fetchPriority="high" />
+          <link rel="preload" as="image" href={versionedUri(mobileVariant(heroUri)!)} media={MOBILE_MEDIA} fetchPriority="high" />
         )}
         <link
           rel="preload"
           as="image"
-          href={heroUri}
+          href={versionedUri(heroUri)}
           media={mobileVariant(heroUri) ? '(min-width: 641px)' : undefined}
           fetchPriority="high"
         />

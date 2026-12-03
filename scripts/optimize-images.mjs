@@ -16,6 +16,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import sharp from 'sharp';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -24,13 +25,13 @@ const MANIFEST = path.join(ROOT, 'utils', 'imageManifest.ts');
 
 /** Largeur max (px) par dossier — ~2x la taille d'affichage réelle. */
 const MAX_WIDTH = {
-  restaurant: 1600,
+  restaurant: 1200,
   services: 1000,
   gallery: 640, // vignettes carrées (2 à 3 par rangée)
   menu: 640,
 };
 const DEFAULT_MAX_WIDTH = 1200;
-const QUALITY = 72;
+const QUALITY = 64;
 /**
  * Qualité réduite pour les photos affichées sous un voile sombre (Hero) :
  * la différence est invisible à l'écran, le fichier est ~2x plus léger.
@@ -47,6 +48,11 @@ const OVERRIDE_ABOVE_BYTES = 100 * 1024;
 const MOBILE_VARIANTS = { 'restaurant/hero.webp': { width: 480, quality: 42 } };
 /** Sous ce poids, une photo déjà à la bonne taille n'est pas recompressée. */
 const SKIP_BELOW_BYTES = 250 * 1024;
+
+/** Empreinte courte du fichier : sert de numéro de version dans l'URL (?v=…). */
+function hashOf(file) {
+  return crypto.createHash('md5').update(fs.readFileSync(file)).digest('hex').slice(0, 8);
+}
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -103,19 +109,21 @@ for (const file of walk(IMAGES_DIR).sort()) {
     }
     const mm = await sharp(mobileFile).metadata();
     const mobileKey = '/images/' + path.relative(IMAGES_DIR, mobileFile).split(path.sep).join('/');
-    manifest[mobileKey] = [mm.width, mm.height];
+    manifest[mobileKey] = [mm.width, mm.height, hashOf(mobileFile)];
   }
 
   const finalMeta = await sharp(outFile).metadata();
   const key = '/images/' + path.relative(IMAGES_DIR, outFile).split(path.sep).join('/');
-  manifest[key] = [finalMeta.width, finalMeta.height];
+  manifest[key] = [finalMeta.width, finalMeta.height, hashOf(outFile)];
 }
 
 const body = `// ⚠️ Fichier GÉNÉRÉ automatiquement par scripts/optimize-images.mjs.
 // Ne pas modifier à la main : il est recréé à chaque build.
-// Liste des photos présentes dans public/images avec leurs dimensions [largeur, hauteur].
+// Liste des photos présentes dans public/images : [largeur, hauteur, version].
+// La version (empreinte du fichier) est ajoutée à l'URL (?v=…) : les photos
+// peuvent ainsi être mises en cache 1 an, et une photo remplacée change d'URL.
 
-export const imageManifest: Record<string, readonly [number, number]> = ${JSON.stringify(manifest, null, 2)};
+export const imageManifest: Record<string, readonly [number, number, string]> = ${JSON.stringify(manifest, null, 2)};
 `;
 fs.writeFileSync(MANIFEST, body);
 
