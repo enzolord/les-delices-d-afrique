@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import Feather from '@expo/vector-icons/Feather';
+import Feather from '@/components/ui/Feather';
 import { colors, fonts, spacing, type } from '@/constants/theme';
 import { useResponsive } from '@/utils/useResponsive';
 import { restaurant } from '@/data/restaurant';

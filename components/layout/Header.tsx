@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, Pressable, Modal, Image, Platform } from 'react-native';
 import { Link, usePathname } from 'expo-router';
-import Feather from '@expo/vector-icons/Feather';
+import Feather from '@/components/ui/Feather';
 import { colors, fonts, spacing, radii } from '@/constants/theme';
 import { useResponsive } from '@/utils/useResponsive';
 import { restaurant } from '@/data/restaurant';
@@ -104,7 +104,9 @@ export function Header() {
               <Link key={link.href} href={link.href} asChild>
                 <Pressable
                   onPress={() => setMenuOpen(false)}
-                  style={({ pressed }) => [styles.modalLinkRow, pressed && { opacity: 0.6 }]}
+                  // Style statique : avec <Link asChild>, un style sous forme de fonction
+                  // n'est pas appliqué sur le web (la flèche passait sous le lien).
+                  style={styles.modalLinkRow}
                 >
                   <Text style={[styles.modalLink, pathname === link.href && { color: colors.gold }]}>
                     {link.label}

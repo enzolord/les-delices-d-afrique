@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, StyleProp, ViewStyle } from 'react-native';
-import Feather from '@expo/vector-icons/Feather';
+import Feather from '@/components/ui/Feather';
 import { OptimizedImage, imageExists } from '@/components/ui/OptimizedImage';
 import { colors, fonts, radii } from '@/constants/theme';
 

@@ -26,7 +26,7 @@ const MANIFEST = path.join(ROOT, 'utils', 'imageManifest.ts');
 const MAX_WIDTH = {
   restaurant: 1600,
   services: 1000,
-  gallery: 1000,
+  gallery: 640, // vignettes carrées (2 à 3 par rangée)
   menu: 640,
 };
 const DEFAULT_MAX_WIDTH = 1200;
@@ -38,7 +38,13 @@ const QUALITY = 72;
  * la même image à chaque build).
  */
 const QUALITY_OVERRIDE = { 'restaurant/hero.webp': 55 };
-const OVERRIDE_ABOVE_BYTES = 80 * 1024;
+const OVERRIDE_ABOVE_BYTES = 100 * 1024;
+
+/**
+ * Variantes « mobile » (fichier .mobile.webp) pour les photos affichées dès
+ * l'ouverture : un téléphone télécharge ~25 Ko au lieu de ~90 Ko.
+ */
+const MOBILE_VARIANTS = { 'restaurant/hero.webp': { width: 480, quality: 42 } };
 /** Sous ce poids, une photo déjà à la bonne taille n'est pas recompressée. */
 const SKIP_BELOW_BYTES = 250 * 1024;
 
@@ -54,6 +60,7 @@ let saved = 0;
 
 for (const file of walk(IMAGES_DIR).sort()) {
   if (!/\.(webp|jpe?g|png)$/i.test(file)) continue;
+  if (/\.mobile\.webp$/i.test(file)) continue; // variantes générées ci-dessous
   const rel = path.relative(IMAGES_DIR, file).split(path.sep).join('/');
   const folder = rel.split('/')[0];
   const maxWidth = MAX_WIDTH[folder] ?? DEFAULT_MAX_WIDTH;
@@ -82,6 +89,21 @@ for (const file of walk(IMAGES_DIR).sort()) {
       saved += input.length - out.length;
       console.log(`✔ ${rel}: ${(input.length / 1024) | 0} Ko → ${(out.length / 1024) | 0} Ko`);
     }
+  }
+
+  const variant = MOBILE_VARIANTS[rel];
+  if (variant) {
+    const mobileFile = outFile.replace(/\.webp$/i, '.mobile.webp');
+    if (!fs.existsSync(mobileFile) || fs.statSync(mobileFile).mtimeMs < fs.statSync(outFile).mtimeMs) {
+      await sharp(outFile)
+        .resize({ width: variant.width, withoutEnlargement: true })
+        .webp({ quality: variant.quality, effort: 6 })
+        .toFile(mobileFile);
+      console.log(`✔ ${rel} → variante mobile ${(fs.statSync(mobileFile).size / 1024) | 0} Ko`);
+    }
+    const mm = await sharp(mobileFile).metadata();
+    const mobileKey = '/images/' + path.relative(IMAGES_DIR, mobileFile).split(path.sep).join('/');
+    manifest[mobileKey] = [mm.width, mm.height];
   }
 
   const finalMeta = await sharp(outFile).metadata();

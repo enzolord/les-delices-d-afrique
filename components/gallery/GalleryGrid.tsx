@@ -10,9 +10,11 @@ interface GalleryGridProps {
   items: GalleryItem[];
   showFilters?: boolean;
   limit?: number;
+  /** Page Galerie : la première rangée de photos est chargée en priorité. */
+  priorityFirstRow?: boolean;
 }
 
-export function GalleryGrid({ items, showFilters, limit }: GalleryGridProps) {
+export function GalleryGrid({ items, showFilters, limit, priorityFirstRow }: GalleryGridProps) {
   const { isTablet, isDesktop } = useResponsive();
   const [active, setActive] = useState<GalleryTag | 'tous'>('tous');
 
@@ -42,9 +44,9 @@ export function GalleryGrid({ items, showFilters, limit }: GalleryGridProps) {
         </ScrollView>
       )}
       <View style={styles.grid}>
-        {filtered.map((item) => (
+        {filtered.map((item, index) => (
           <View key={item.id} style={{ width: `${100 / columns}%`, padding: 6 }}>
-            <PlaceholderImage label={item.label} icon="camera" ratio={1} uri={galleryImageUri(item.id)} />
+            <PlaceholderImage label={item.label} icon="camera" ratio={1} uri={galleryImageUri(item.id)} priority={priorityFirstRow && index < columns} />
           </View>
         ))}
       </View>

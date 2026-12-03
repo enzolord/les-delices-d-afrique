@@ -9,11 +9,13 @@ import { Button } from '@/components/ui/Button';
 import { PlaceholderImage } from '@/components/ui/PlaceholderImage';
 
 interface MenuItemCardProps {
+  /** Photo visible dès l'ouverture de la page : chargée en priorité. */
+  priority?: boolean;
   item: MenuItem;
   compact?: boolean;
 }
 
-export function MenuItemCard({ item, compact }: MenuItemCardProps) {
+export function MenuItemCard({ item, compact, priority }: MenuItemCardProps) {
   const { addItem } = useCart();
   const [justAdded, setJustAdded] = useState<string | null>(null);
 
@@ -47,7 +49,7 @@ export function MenuItemCard({ item, compact }: MenuItemCardProps) {
 
   return (
     <View style={[styles.card, compact && styles.cardCompact]}>
-      <PlaceholderImage label={item.name} icon="camera" ratio={1.5} compact rounded uri={menuImageUri(item.id)} />
+      <PlaceholderImage label={item.name} icon="camera" ratio={1.5} compact rounded uri={menuImageUri(item.id)} priority={priority} />
       <View style={styles.body}>
         <View style={styles.badgeRow}>
           {item.badges?.map((b) => (
